@@ -1,0 +1,29 @@
+const formulario = document.getElementById ("formulario");
+const nome = document.getElementById ("nome");
+const telefone = document.getElementById ("telefone");
+const senha = document.getElementById ("senha");
+const confirmar = document.getElementById ("confirmar");
+const mensagem = document.getElementById ("mensagem");
+
+formulario.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if(
+        nome.value === "" ||
+        telefone.value === "" ||
+        senha.value === "" ||
+        confirmar.value === ""
+    ){
+        mensagem.textContent = "Preencha os campos";
+        mensagem.style.color = "red";
+        mensagem.style.backgroundColor = "#ff7575";
+    }else if(senha.value !== confirmar.value){
+        mensagem.textContent = "As senhas não coincidem!"
+        mensagem.style.color = "red";
+        mensagem.style.backgroundColor = "#ff7575";
+    }else{
+        mensagem.textContent = "Cadastro Realizdado Com Sucesso!"
+        mensagem.style.color = "green";
+        mensagem.style.backgroundColor = "#c4d39e";
+    }
+});
